@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你容易吸引什么样的恋人？</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+  <style>
+    :root {
+      --ink: #241b24;
+      --muted: #766875;
+      --paper: #fff8f4;
+      --card: rgba(255, 255, 255, 0.82);
+      --line: rgba(87, 54, 75, 0.13);
+      --rose: #d85c78;
+      --rose-deep: #a93658;
+      --plum: #6e4a7e;
+      --gold: #d7a65b;
+      --mint: #5e9b8b;
+      --shadow: 0 24px 70px rgba(91, 48, 73, 0.16);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 190, 177, 0.55), transparent 31rem),
+        radial-gradient(circle at 88% 18%, rgba(202, 184, 255, 0.48), transparent 30rem),
+        radial-gradient(circle at 50% 100%, rgba(255, 224, 173, 0.42), transparent 34rem),
+        linear-gradient(135deg, #fffaf7 0%, #f8edf4 52%, #f4f7f1 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(rgba(110, 74, 126, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110, 74, 126, 0.045) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+
+    .ambient {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(2px);
+      pointer-events: none;
+      opacity: 0.55;
+      animation: float 9s ease-in-out infinite alternate;
+    }
+
+    .ambient.one { width: 180px; height: 180px; left: -70px; top: 22%; background: rgba(216, 92, 120, 0.18); }
+    .ambient.two { width: 240px; height: 240px; right: -100px; top: 8%; background: rgba(110, 74, 126, 0.15); animation-delay: -3s; }
+    .ambient.three { width: 150px; height: 150px; right: 12%; bottom: -50px; background: rgba(215, 166, 91, 0.2); animation-delay: -6s; }
+
+    @keyframes float {
+      from { transform: translateY(-12px) rotate(-5deg); }
+      to { transform: translateY(18px) rotate(7deg); }
+    }
+
+    .page {
+      position: relative;
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 54px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(135deg, var(--rose), var(--plum));
+      box-shadow: 0 10px 24px rgba(169, 54, 88, 0.25);
+      font-family: "Noto Serif SC", serif;
+    }
+
+    .top-note {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(12px);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.78);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 42px;
+      align-items: center;
+      padding: clamp(34px, 6vw, 68px);
+      min-height: 590px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      color: var(--rose-deep);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1, h2, h3 {
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      margin: 0;
+      line-height: 1.22;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      position: relative;
+      color: var(--rose-deep);
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    .hero h1 em::after {
+      content: "";
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: 5px;
+      height: 12px;
+      z-index: -1;
+      border-radius: 999px;
+      background: rgba(215, 166, 91, 0.38);
+      transform: rotate(-1deg);
+    }
+
+    .lead {
+      color: #5f5260;
+      font-size: 17px;
+      line-height: 1.95;
+      margin: 0 0 28px;
+      max-width: 590px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.68);
+      border: 1px solid var(--line);
+      color: #665766;
+      font-size: 13px;
+    }
+
+    .pill b { color: var(--rose-deep); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 15px 24px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, opacity .2s;
+    }
+
+    .btn:focus-visible, .option:focus-visible {
+      outline: 3px solid rgba(110, 74, 126, 0.28);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--rose), var(--plum));
+      box-shadow: 0 16px 32px rgba(169, 54, 88, 0.25);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 38px rgba(169, 54, 88, 0.3); }
+    .btn-primary:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-ghost {
+      color: var(--plum);
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover { transform: translateY(-2px); background: white; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: min(390px, 82vw);
+      aspect-ratio: 1;
+      border: 1px dashed rgba(110, 74, 126, 0.28);
+      border-radius: 50%;
+      animation: spin 28s linear infinite;
+    }
+
+    .orbit::before, .orbit::after {
+      content: "♥";
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: white;
+      background: linear-gradient(135deg, var(--rose), var(--plum));
+      box-shadow: 0 12px 24px rgba(169,54,88,.25);
+      font-size: 20px;
+    }
+
+    .orbit::before { top: 12px; left: 50%; transform: translateX(-50%); }
+    .orbit::after { bottom: 24px; right: 34px; background: linear-gradient(135deg, var(--gold), #c97868); }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .heart-card {
+      position: relative;
+      z-index: 2;
+      width: min(280px, 72vw);
+      aspect-ratio: 1 / 1.08;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+      border-radius: 44% 44% 30px 30px;
+      color: white;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255,255,255,.42), transparent 24%),
+        linear-gradient(145deg, #ef8aa0, #a93658 58%, #6e4a7e);
+      box-shadow: 0 30px 60px rgba(126, 54, 88, 0.32), inset 0 1px 0 rgba(255,255,255,.45);
+      transform: rotate(-4deg);
+    }
+
+    .heart-card .big {
+      font-family: "Noto Serif SC", serif;
+      font-size: 58px;
+      line-height: 1;
+      margin-bottom: 14px;
+      text-shadow: 0 8px 20px rgba(72, 22, 43, .2);
+    }
+
+    .heart-card p { margin: 0; font-size: 15px; line-height: 1.8; opacity: .92; }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 3;
+      padding: 11px 15px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 14px 30px rgba(91,48,73,.13);
+      color: #5e4d5e;
+      font-size: 13px;
+      font-weight: 700;
+      animation: float 6s ease-in-out infinite alternate;
+    }
+
+    .floating-tag.a { left: 0; top: 64px; }
+    .floating-tag.b { right: -4px; top: 142px; animation-delay: -2s; }
+    .floating-tag.c { left: 18px; bottom: 48px; animation-delay: -4s; }
+
+    .test-view { padding: clamp(28px, 5vw, 52px); }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(110, 74, 126, .11);
+      overflow: hidden;
+      margin-bottom: 34px;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      transition: width .35s ease;
+    }
+
+    .question-kicker {
+      color: var(--rose-deep);
+      font-weight: 800;
+      letter-spacing: .12em;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .question-title {
+      font-size: clamp(27px, 4vw, 42px);
+      line-height: 1.35;
+      margin-bottom: 14px;
+      max-width: 820px;
+    }
+
+    .question-hint {
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0 0 30px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      background: rgba(255,255,255,.66);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      font: inherit;
+    }
+
+    .option:hover {
+      transform: translateY(-3px);
+      border-color: rgba(216, 92, 120, .45);
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 16px 34px rgba(91,48,73,.1);
+    }
+
+    .option.selected {
+      border-color: var(--rose);
+      background: linear-gradient(135deg, rgba(255,239,243,.96), rgba(248,241,255,.96));
+      box-shadow: 0 16px 34px rgba(169,54,88,.14);
+    }
+
+    .option-index {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(110,74,126,.1);
+      color: var(--plum);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .option.selected .option-index { color: white; background: var(--rose); }
+
+    .option-text { line-height: 1.75; font-size: 15px; }
+
+    .test-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .result-view { padding: clamp(30px, 5vw, 58px); }
+
+    .result-hero {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 34px;
+      align-items: center;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 30px;
+    }
+
+    .result-badge {
+      min-height: 250px;
+      border-radius: 34px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+      color: white;
+      background: linear-gradient(145deg, var(--accent, var(--rose)), var(--plum));
+      box-shadow: 0 24px 50px rgba(91,48,73,.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-badge::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50%;
+      top: -80px;
+      right: -70px;
+    }
+
+    .result-badge .symbol {
+      font-family: "Noto Serif SC", serif;
+      font-size: 76px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .result-badge p { margin: 0; font-size: 14px; line-height: 1.8; opacity: .9; }
+
+    .result-kicker { color: var(--rose-deep); font-weight: 800; letter-spacing: .14em; font-size: 13px; margin-bottom: 12px; }
+    .result-title { font-size: clamp(34px, 5vw, 54px); margin-bottom: 16px; }
+    .result-summary { color: #5e5260; line-height: 1.95; font-size: 16px; margin: 0; }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0 34px;
+    }
+
+    .score-item {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.64);
+      border: 1px solid var(--line);
+    }
+
+    .score-label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #665766; margin-bottom: 10px; font-weight: 700; }
+    .score-track { height: 7px; border-radius: 999px; background: rgba(110,74,126,.12); overflow: hidden; }
+    .score-fill { height: 100%; width: 0; border-radius: inherit; background: var(--accent, var(--rose)); transition: width .8s ease; }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+
+    .detail {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.68);
+      border: 1px solid var(--line);
+    }
+
+    .detail h3 { font-size: 19px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+    .detail p, .detail li { color: #605461; line-height: 1.85; font-size: 14.5px; }
+    .detail ul { margin: 0; padding-left: 20px; }
+    .detail li + li { margin-top: 7px; }
+
+    .warning {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 244, 219, .78);
+      border: 1px solid rgba(215,166,91,.32);
+      color: #6e5735;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+    .share-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      color: rgba(70,55,72,.58);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .hidden { display: none !important; }
+
+    .fade-in { animation: fadeUp .42s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 860px) {
+      .hero, .result-hero { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-visual { min-height: 360px; order: -1; }
+      .score-grid { grid-template-columns: repeat(2, 1fr); }
+      .detail-grid { grid-template-columns: 1fr; }
+      .top-note { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 20px, 1080px); padding-top: 18px; }
+      .hero, .test-view, .result-view { padding: 28px 20px; }
+      .options { grid-template-columns: 1fr; }
+      .test-footer { flex-direction: column-reverse; }
+      .test-footer .btn { width: 100%; }
+      .floating-tag { display: none; }
+      .heart-card { width: 230px; }
+      .result-badge { min-height: 210px; }
+      .score-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient one"></div>
+  <div class="ambient two"></div>
+  <div class="ambient three"></div>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">恋</span><span>吸引类型测试</span></div>
+      <div class="top-note">趣味自我探索 · 非心理诊断</div>
+    </header>
+
+    <section class="card hero" id="introView">
+      <div>
+        <div class="eyebrow">Love Pattern Quiz</div>
+        <h1>你容易吸引<br><em>哪一类恋人？</em></h1>
+        <p class="lead">
+          有些人会被稳定的陪伴吸引，有些人容易被忽冷忽热的关系牵动，也有人总在寻找“懂自己”的灵魂共振。
+          完成 10 道情境题，看看你的互动偏好、关系需求与常见吸引模式。
+        </p>
+        <div class="meta-row">
+          <span class="pill"><b>10</b> 道情境题</span>
+          <span class="pill">约 <b>2</b> 分钟</span>
+          <span class="pill"><b>4</b> 种结果画像</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="startBtn" type="button">开始测试</button>
+          <button class="btn btn-ghost" id="sampleBtn" type="button">先看结果示例</button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="heart-card">
+          <div>
+            <div class="big">♥</div>
+            <p>你被什么样的人吸引，<br>往往藏着你如何理解爱与安全感。</p>
+          </div>
+        </div>
+        <div class="floating-tag a">稳定回应</div>
+        <div class="floating-tag b">灵魂共鸣</div>
+        <div class="floating-tag c">自由与边界</div>
+      </div>
+    </section>
+
+    <section class="card test-view hidden" id="quizView">
+      <div class="progress-head">
+        <span id="progressText">第 1 / 10 题</span>
+        <span id="progressPercent">10%</span>
+      </div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div id="questionArea" class="fade-in">
+        <div class="question-kicker" id="questionKicker">情境选择</div>
+        <h2 class="question-title" id="questionTitle"></h2>
+        <p class="question-hint" id="questionHint"></p>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="test-footer">
+        <button class="btn btn-ghost" id="prevBtn" type="button">上一题</button>
+        <button class="btn btn-primary" id="nextBtn" type="button" disabled>下一题</button>
+      </div>
+    </section>
+
+    <section class="card result-view hidden" id="resultView">
+      <div class="result-hero">
+        <div class="result-badge" id="resultBadge">
+          <div>
+            <div class="symbol" id="resultSymbol">♥</div>
+            <p id="resultBadgeText">你的关系吸引画像</p>
+          </div>
+        </div>
+        <div>
+          <div class="result-kicker" id="resultKicker">你的高频吸引类型</div>
+          <h2 class="result-title" id="resultTitle"></h2>
+          <p class="result-summary" id="resultSummary"></p>
+        </div>
+      </div>
+
+      <div class="score-grid" id="scoreGrid"></div>
+
+      <div class="detail-grid">
+        <article class="detail">
+          <h3>✨ 你可能容易被这些特质吸引</h3>
+          <ul id="attractionList"></ul>
+        </article>
+        <article class="detail">
+          <h3>💞 关系里你最在意的需求</h3>
+          <ul id="needList"></ul>
+        </article>
+        <article class="detail">
+          <h3>⚠️ 容易出现的关系循环</h3>
+          <p id="riskText"></p>
+        </article>
+        <article class="detail">
+          <h3>🌱 更适合你的相处方式</h3>
+          <ul id="adviceList"></ul>
+        </article>
+      </div>
+
+      <div class="warning">
+        <b>温馨说明：</b>本测试是基于日常情境的趣味自我探索，不是专业心理测评或诊断。
+        依恋倾向、吸引力和伴侣选择还会受到成长经历、当前关系、价值观与现实条件影响；若长期感到焦虑、回避或关系困扰，可寻求专业心理咨询。
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="restartBtn" type="button">重新测试</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">复制结果文案</button>
+      </div>
+      <p class="share-note" id="copyStatus" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">
+      结果仅保存在当前浏览器页面中，不会上传你的答案。
+    </footer>
+  </main>
+
+  <script>
+    const dimensions = [
+      { key: "secure", label: "稳定陪伴", color: "#5e9b8b" },
+      { key: "anxious", label: "强烈确认", color: "#d85c78" },
+      { key: "avoidant", label: "自由边界", color: "#6e4a7e" },
+      { key: "soul", label: "灵魂共鸣", color: "#d7a65b" }
+    ];
+
+    const questions = [
+      {
+        title: "对方半天没有回复消息，你更可能怎么做？",
+        hint: "选择最接近你真实反应的一项，而不是“应该”的做法。",
+        options: [
+          { text: "先忙自己的事，等对方有空再沟通。", scores: { secure: 2 } },
+          { text: "反复看手机，忍不住猜测是不是自己哪里说错了。", scores: { anxious: 2 } },
+          { text: "觉得需要一点空间，甚至会想先不联系。", scores: { avoidant: 2 } },
+          { text: "会想对方此刻的状态，也期待彼此能有更深的情绪交流。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "第一次见面时，哪种人更容易让你产生好感？",
+        hint: "这里说的是“容易被吸引”，不一定代表适合长期相处。",
+        options: [
+          { text: "表达自然、情绪稳定，会认真回应你的话。", scores: { secure: 2 } },
+          { text: "热情主动，会明确表达喜欢，让你感到被重视。", scores: { anxious: 2 } },
+          { text: "独立、有自己的节奏，不会一开始就过度黏人。", scores: { avoidant: 2 } },
+          { text: "能接住你的梗，也能聊到内心深处的想法。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "当你们产生分歧时，你通常更希望怎样解决？",
+        hint: "冲突中的反应，往往会暴露你在亲密关系里的安全感需求。",
+        options: [
+          { text: "先把问题说清楚，也愿意听对方的感受。", scores: { secure: 2 } },
+          { text: "希望对方立刻安抚我，否则会觉得关系正在变冷。", scores: { anxious: 2 } },
+          { text: "暂时拉开距离，等情绪平复后再谈。", scores: { avoidant: 2 } },
+          { text: "想理解分歧背后的价值观，而不只是争输赢。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "你更欣赏伴侣的哪种生活状态？",
+        hint: "选择你内心真正向往的状态。",
+        options: [
+          { text: "有稳定规划，也愿意把你纳入未来安排。", scores: { secure: 2 } },
+          { text: "愿意公开关系、频繁表达偏爱，让你有确定感。", scores: { anxious: 2 } },
+          { text: "保持独立事业和社交，不把全部生活绑在你身上。", scores: { avoidant: 2 } },
+          { text: "有独特审美、兴趣或精神世界，能和你互相启发。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "如果对方突然变得冷淡，你最容易被什么牵动？",
+        hint: "注意：这一题不是判断对方是否有问题，而是看你的常见反应。",
+        options: [
+          { text: "会直接询问发生了什么，并一起寻找解决办法。", scores: { secure: 2 } },
+          { text: "容易把原因归到自己身上，反复求证对方还爱不爱。", scores: { anxious: 2 } },
+          { text: "也会后退，避免继续追问或暴露自己的脆弱。", scores: { avoidant: 2 } },
+          { text: "会感到“我们是不是不够懂彼此”，希望重新建立连接。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "在关系里，你最害怕出现哪种情况？",
+        hint: "恐惧的背后，通常是你最想被满足的需求。",
+        options: [
+          { text: "明明在一起，却长期无法沟通和解决问题。", scores: { secure: 2 } },
+          { text: "被忽略、被替代，或不确定自己是否还被爱。", scores: { anxious: 2 } },
+          { text: "失去个人空间，被过度依赖或控制。", scores: { avoidant: 2 } },
+          { text: "两个人越来越表面，无法分享真实的自己。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "你更容易被哪种相处细节打动？",
+        hint: "小细节往往比宏大承诺更能反映你的偏好。",
+        options: [
+          { text: "说到做到，日常安排里始终有你的位置。", scores: { secure: 2 } },
+          { text: "主动报备、吃醋也表达得很明显，让你感到被在乎。", scores: { anxious: 2 } },
+          { text: "尊重你的独处时间，不逼你立刻给出情绪回应。", scores: { avoidant: 2 } },
+          { text: "记得你说过的小事，并用你喜欢的方式回应。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "当你感到疲惫或脆弱时，你更希望伴侣怎么做？",
+        hint: "选择你最希望获得的支持方式。",
+        options: [
+          { text: "陪在身边，同时帮我一起梳理现实问题。", scores: { secure: 2 } },
+          { text: "不断确认“我在”，并明确表达不会离开。", scores: { anxious: 2 } },
+          { text: "不追问、不施压，给我安静恢复的空间。", scores: { avoidant: 2 } },
+          { text: "先理解我的感受，再陪我找到内心的答案。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "你认为一段理想关系最重要的是？",
+        hint: "没有标准答案，选最接近你长期期待的一项。",
+        options: [
+          { text: "信任、稳定和可预期，双方都能坦诚沟通。", scores: { secure: 2 } },
+          { text: "强烈的偏爱与回应，让彼此都有被需要的感觉。", scores: { anxious: 2 } },
+          { text: "各自独立，同时愿意在需要时靠近。", scores: { avoidant: 2 } },
+          { text: "精神同频，能一起探索世界和自我。", scores: { soul: 2 } }
+        ]
+      },
+      {
+        title: "如果一段关系让你反复内耗，你更可能因为什么舍不得离开？",
+        hint: "这一题可能会让你看到“吸引”和“适合”的差别。",
+        options: [
+          { text: "对方仍有诚意改变，而且问题可以被具体解决。", scores: { secure: 2 } },
+          { text: "对方偶尔的热情和承诺，会让你重新相信关系。", scores: { anxious: 2 } },
+          { text: "你习惯了距离感，害怕亲密之后失去自我。", scores: { avoidant: 2 } },
+          { text: "你们有过很深的理解，即使现实磨合仍舍不得。", scores: { soul: 2 } }
+        ]
+      }
+    ];
+
+    const results = {
+      secure: {
+        title: "稳定陪伴型恋人",
+        symbol: "◌",
+        accent: "#5e9b8b",
+        badgeText: "你容易被可靠、坦诚、能共同解决问题的人吸引",
+        summary: "你更看重关系中的可预期感。对方是否言行一致、能否在冲突后修复，比短暂的热烈更能让你安心。你可能不是被“戏剧性”吸引，而是被稳定的回应和持续的陪伴慢慢打动。",
+        attraction: ["情绪相对稳定，不会用冷暴力或忽冷忽热惩罚你", "愿意沟通，也能在分歧后主动修复", "有清晰边界，同时愿意把你纳入未来计划", "能在你脆弱时提供支持，也尊重你的独立"],
+        needs: ["被尊重、被认真回应", "关系有基本的确定性和承诺", "冲突可以被讨论，而不是长期积压"],
+        risk: "你可能会把“稳定”当成唯一标准，忽略彼此在价值观、生活节奏和吸引力上的差异；也可能在对方暂时情绪波动时，过度承担修复责任。",
+        advice: ["观察对方在压力下的表现，而不只看热恋期的承诺", "明确表达你对陪伴频率、沟通方式和未来安排的期待", "允许关系有正常摩擦，但不要接受长期不被尊重的对待"]
+      },
+      anxious: {
+        title: "强烈确认型恋人",
+        symbol: "♥",
+        accent: "#d85c78",
+        badgeText: "你容易被主动、热烈、能持续表达偏爱的人吸引",
+        summary: "你对“被爱”的信号很敏感，也容易被明确的偏爱、主动报备和高浓度回应吸引。对方的热情会让你感到自己重要；但如果回应不稳定，你也可能反复求证，陷入追逐与不安的循环。",
+        attraction: ["主动表达喜欢，愿意公开关系和给出承诺", "回复及时、态度明确，能减少你的猜测", "在你不安时愿意安抚，而不是指责你“想太多”", "能把你放在优先位置，让你感到被需要"],
+        needs: ["持续的情感确认", "清晰的沟通和可预期的回应", "在关系中感到自己是被选择、被重视的"],
+        risk: "你可能容易被“偶尔的热情”困住：对方越不确定，你越想抓住；也可能把对方的冷淡解释成自己不够好，从而不断妥协或过度付出。",
+        advice: ["把“他是否爱我”的反复猜测，转成具体需求表达，例如希望多久联系一次", "观察对方是否能长期稳定回应，而不只是在你闹情绪时安抚", "建立关系之外的支持系统，避免把全部自我价值寄托在伴侣回应上"]
+      },
+      avoidant: {
+        title: "自由独立型恋人",
+        symbol: "↗",
+        accent: "#6e4a7e",
+        badgeText: "你容易被有边界、不黏人、保持自我节奏的人吸引",
+        summary: "你会被独立、从容、不轻易侵入你空间的人吸引。对方越能尊重你的独处和节奏，你越容易放松靠近；但当关系要求过高浓度的情绪表达时，你可能会本能后退，甚至把“需要亲密”理解成失去自由。",
+        attraction: ["有自己的事业、爱好和社交，不把全部生活依附于你", "尊重独处，不把暂时沉默等同于不爱", "表达直接，不使用试探、纠缠或情绪绑架", "能在你愿意靠近时回应，也允许你按自己的节奏推进"],
+        needs: ["个人空间和自主感", "关系推进不要带来压迫感", "亲密可以渐进发生，而不是被要求立刻完全敞开"],
+        risk: "你可能会把“不依赖”当成安全，在对方需要沟通时习惯性抽离；也可能被同样回避的人吸引，表面轻松，却让问题长期悬而未决。",
+        advice: ["提前告诉伴侣你的恢复方式，例如“我需要安静一会儿，但我会回来谈”", "练习在低压力场景中分享感受，而不是等对方追问", "区分“健康的独立”和“用疏远回避冲突”：前者有连接，后者会让对方长期不安"]
+      },
+      soul: {
+        title: "灵魂共振型恋人",
+        symbol: "✦",
+        accent: "#d7a65b",
+        badgeText: "你容易被懂你、能深度交流、精神世界丰富的人吸引",
+        summary: "你更容易被“聊得来”的人打动：对方能理解你的隐喻、接住你的情绪，也愿意和你讨论价值观、梦想与人生选择。对你们来说，精神共鸣不只是浪漫加分项，更是长期关系里的重要连接。",
+        attraction: ["能认真倾听，而不是急着给答案或否定你的感受", "有自己的思考、审美和精神世界", "愿意讨论未来、意义感和深层情绪，而不只停留在表面话题", "能让你感到“被看见”，同时不要求你变成另一个人"],
+        needs: ["被理解、被看见", "高质量的深度交流", "价值观和生活方向有基本一致"],
+        risk: "你可能把“懂我”误认为“适合长期相处”。强烈的精神共鸣也可能掩盖现实磨合、责任分配、沟通能力和边界问题；有时你会因为舍不得那种被理解的感觉而忽略危险信号。",
+        advice: ["在深度聊天之外，观察对方如何处理金钱、家庭、冲突和日常责任", "把“灵魂契合”落实为可执行的相处规则，例如如何吵架、如何安排未来", "保留自己的成长节奏，不要为了维持共鸣而放弃独立判断"]
+      }
+    };
+
+    const state = {
+      index: 0,
+      answers: Array(questions.length).fill(null),
+      scores: { secure: 0, anxious: 0, avoidant: 0, soul: 0 }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const introView = $("introView");
+    const quizView = $("quizView");
+    const resultView = $("resultView");
+
+    function showView(view) {
+      [introView, quizView, resultView].forEach(item => item.classList.add("hidden"));
+      view.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const q = questions[state.index];
+      $("progressText").textContent = `第 ${state.index + 1} / ${questions.length} 题`;
+      const percent = Math.round(((state.index + 1) / questions.length) * 100);
+      $("progressPercent").textContent = `${percent}%`;
+      $("progressBar").style.width = `${percent}%`;
+      $("questionTitle").textContent = q.title;
+      $("questionHint").textContent = q.hint;
+
+      const options = $("options");
+      options.innerHTML = "";
+      q.options.forEach((option, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.innerHTML = `<span class="option-index">${String.fromCharCode(65 + i)}</span><span class="option-text">${option.text}</span>`;
+        if (state.answers[state.index] === i) button.classList.add("selected");
+        button.addEventListener("click", () => selectOption(i));
+        options.appendChild(button);
+      });
+
+      $("prevBtn").disabled = state.index === 0;
+      $("nextBtn").disabled = state.answers[state.index] === null;
+      $("nextBtn").textContent = state.index === questions.length - 1 ? "查看结果" : "下一题";
+
+      const area = $("questionArea");
+      area.classList.remove("fade-in");
+      void area.offsetWidth;
+      area.classList.add("fade-in");
+    }
+
+    function selectOption(optionIndex) {
+      state.answers[state.index] = optionIndex;
+      document.querySelectorAll(".option").forEach((el, i) => {
+        el.classList.toggle("selected", i === optionIndex);
+      });
+      $("nextBtn").disabled = false;
+    }
+
+    function calculateScores() {
+      const scores = { secure: 0, anxious: 0, avoidant: 0, soul: 0 };
+      state.answers.forEach((answer, qi) => {
+        const selected = questions[qi].options[answer];
+        Object.entries(selected.scores).forEach(([key, value]) => {
+          scores[key] += value;
+        });
+      });
+      state.scores = scores;
+      return scores;
+    }
+
+    function getTopType(scores) {
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      return sorted[0][0];
+    }
+
+    function renderResult(forcedType) {
+      const scores = calculateScores();
+      const topKey = forcedType || getTopType(scores);
+      const result = results[topKey];
+      const maxScore = Math.max(...Object.values(scores), 1);
+
+      $("resultBadge").style.setProperty("--accent", result.accent);
+      $("resultBadge").style.background = `linear-gradient(145deg, ${result.accent}, #6e4a7e)`;
+      $("resultSymbol").textContent = result.symbol;
+      $("resultBadgeText").textContent = result.badgeText;
+      $("resultKicker").textContent = "你的高频吸引类型";
+      $("resultTitle").textContent = result.title;
+      $("resultSummary").textContent = result.summary;
+
+      const grid = $("scoreGrid");
+      grid.innerHTML = "";
+      dimensions.forEach(dim => {
+        const item = document.createElement("div");
+        item.className = "score-item";
+        const percent = Math.round((scores[dim.key] / maxScore) * 100);
+        item.innerHTML = `
+          <div class="score-label"><span>${dim.label}</span><span>${scores[dim.key]}</span></div>
+          <div class="score-track"><div class="score-fill" style="--accent:${dim.color}" data-width="${percent}"></div></div>
+        `;
+        grid.appendChild(item);
+      });
+
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".score-fill").forEach(el => {
+          el.style.width = `${el.dataset.width}%`;
+        });
+      });
+
+      fillList("attractionList", result.attraction);
+      fillList("needList", result.needs);
+      fillList("adviceList", result.advice);
+      $("riskText").textContent = result.risk;
+
+      $("copyStatus").textContent = "";
+      showView(resultView);
+    }
+
+    function fillList(id, items) {
+      const list = $(id);
+      list.innerHTML = "";
+      items.forEach(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        list.appendChild(li);
+      });
+    }
+
+    function startQuiz() {
+      state.index = 0;
+      state.answers = Array(questions.length).fill(null);
+      renderQuestion();
+      showView(quizView);
+    }
+
+    function copyResult() {
+      const title = $("resultTitle").textContent;
+      const summary = $("resultSummary").textContent;
+      const text = `我的恋人吸引类型是：${title}\n\n${summary}\n\n（趣味测试结果，非专业心理诊断）`;
+      const status = $("copyStatus");
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          status.textContent = "已复制，可粘贴到备忘录或分享给朋友。";
+        }).catch(() => fallbackCopy(text, status));
+      } else {
+        fallbackCopy(text, status);
+      }
+    }
+
+    function fallbackCopy(text, status) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        status.textContent = "已复制，可粘贴到备忘录或分享给朋友。";
+      } catch (error) {
+        status.textContent = "复制失败，请手动选择页面文字复制。";
+      }
+      document.body.removeChild(textarea);
+    }
+
+    $("startBtn").addEventListener("click", startQuiz);
+    $("sampleBtn").addEventListener("click", () => renderResult("secure"));
+    $("prevBtn").addEventListener("click", () => {
+      if (state.index > 0) {
+        state.index -= 1;
+        renderQuestion();
+      }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.answers[state.index] === null) return;
+      if (state.index < questions.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        renderResult();
+      }
+    });
+    $("restartBtn").addEventListener("click", startQuiz);
+    $("copyBtn").addEventListener("click", copyResult);
+
+    document.addEventListener("keydown", (event) => {
+      if (quizView.classList.contains("hidden")) return;
+      if (event.key === "ArrowLeft" && state.index > 0) {
+        state.index -= 1;
+        renderQuestion();
+      }
+      if (event.key === "ArrowRight" && state.answers[state.index] !== null) {
+        $("nextBtn").click();
+      }
+      if (["1", "2", "3", "4"].includes(event.key)) {
+        const optionIndex = Number(event.key) - 1;
+        if (optionIndex < questions[state.index].options.length) selectOption(optionIndex);
+      }
+    });
+  </script>
+</body>
+</html>
